@@ -126,11 +126,11 @@ ui.accordion("Advanced Options", |_|{}, |acc| {
 
 // Tabs
 ui.tabs(0, |_|{}, |tabs| {
-    tabs.tab("Tab 1", |_,_|{}, |content| {
+    tabs.tab("Tab 1", true, |_,_|{}, |content| {
         content.label("Content 1", |_,_|{});
     });
-    tabs.tab("Tab 2", |_,_|{}, |content| {
-        content.label("Content 2", |_,_|{});
+    tabs.tab("Tab 2", false, |_,_|{}, |content| {
+        content.label("Content 2 (Unclosable)", |_,_|{});
     });
 });
 
@@ -139,6 +139,11 @@ ui.scrollview(|_|{}, |scroll| {
     for i in 0..50 {
         scroll.label(&format!("Item {}", i), |_,_|{});
     }
+});
+
+// Progress Bar
+ui.progress_bar(0.0, 100.0, 75.0, |n| {
+    n.width = Val::Px(200.0);
 });
 ```
 
@@ -210,7 +215,7 @@ Bevy Rui comes with powerful tools for building editors:
 
 ## 8. Theming
 
-All visual aspects of Bevy Rui are controlled by the `RuiTheme` resource. You can change global colors (or even add images/textures) by inserting the modified resource into your App:
+All visual aspects of Bevy Rui are controlled by the `RuiTheme` resource. **Theming is 100% complete for all game-oriented widgets.** You can apply custom Ninepatch textures to Sliders, Progress Bars, Checkboxes, Scrollbars, Tabs, Buttons, and Panels.
 
 ```rust
 use bevy_rui::theme::RuiTheme;
@@ -218,6 +223,10 @@ use bevy_rui::theme::RuiTheme;
 let mut my_theme = RuiTheme::default();
 my_theme.color_button_normal = Color::srgb(0.2, 0.4, 0.8);
 my_theme.border_radius_button = BorderRadius::all(Val::Px(8.0));
+
+// Adding a custom texture to the progress bar fill:
+// my_theme.image_progress_bar_fill = Some(asset_server.load("ui/green_bar.png"));
+// my_theme.progress_bar_fill_margin = 4.0; // 4px Ninepatch margin
 
 commands.insert_resource(my_theme);
 ```
