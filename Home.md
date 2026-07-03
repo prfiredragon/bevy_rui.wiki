@@ -178,9 +178,11 @@ spawn_file_dialog(
 
 ---
 
-## 6. Video Game HUDs (CanvasLayer)
+## 6. Video Game HUDs (CanvasLayer) & Anchors
 
 If you need to draw a HUD (Lives, Coins, Minimap) over your 3D or 2D game, use the `canvas_layer`. This tells Bevy Rui that the interface will be drawn exclusively on a specific UI camera, ignoring clicks on empty spaces so they don't interfere with the underlying game.
+
+To **anchor** elements in specific areas of the screen (like Top-Left, Bottom-Right, or Top-Center), you use `PositionType::Absolute` along with `left`, `right`, `top`, and `bottom` properties. Setting `margin = UiRect::horizontal(Val::Auto)` allows you to perfectly center an element horizontally.
 
 ```rust
 let ui_camera = commands.spawn((
@@ -190,6 +192,8 @@ let ui_camera = commands.spawn((
 
 // ...
 root.canvas_layer(ui_camera, |_|{}, |canvas| {
+    
+    // Anchor: Top-Left (e.g. Lives, Score)
     canvas.hbox(|n| {
         n.position_type = PositionType::Absolute;
         n.left = Val::Px(20.0);
@@ -198,6 +202,19 @@ root.canvas_layer(ui_camera, |_|{}, |canvas| {
         n.height = Val::Auto;
     }, |hud| {
         hud.label("Lives: 3", |_,_|{});
+    });
+
+    // Anchor: Top-Center (e.g. Timer, World)
+    canvas.hbox(|n| {
+        n.position_type = PositionType::Absolute;
+        n.left = Val::Px(0.0);
+        n.right = Val::Px(0.0);
+        n.top = Val::Px(20.0);
+        n.margin = UiRect::horizontal(Val::Auto); // Centers the box horizontally
+        n.width = Val::Auto;
+        n.height = Val::Auto;
+    }, |hud| {
+        hud.label("TIME 400", |_,_|{});
     });
 });
 ```
