@@ -3,7 +3,7 @@
 **Bevy Rui (`bevy_rui`)** is a Retained Mode UI widget library for **Bevy 0.20** designed to combine the flexibility of Bevy's native ECS UI nodes with an ergonomic builder API—supporting both **Desktop / IDE applications** and **9-slice textured Video Game UIs & HUDs**.
 
 - **crates.io**: <https://crates.io/crates/bevy_rui>
-- **docs.rs**: <https://docs.rs/bevy_rui/0.1.7/bevy_rui/>
+- **docs.rs**: <https://docs.rs/bevy_rui/0.1.8/bevy_rui/>
 - **Repository**: <https://github.com/prfiredragon/bevy_rui>
 
 ---
@@ -20,7 +20,7 @@ edition = "2024"
 
 [dependencies]
 bevy = "0.20.1"
-bevy_rui = "0.1.7"
+bevy_rui = "0.1.8"
 ```
 
 Then add `RuiPlugin` to your Bevy `App` and spawn a `Camera2d`:
